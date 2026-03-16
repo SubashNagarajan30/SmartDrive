@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SafePath — Trip Feedback</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #e0f7fa 0%, #e8f5e9 50%, #f3e5f5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .feedback-page {
+      max-width: 560px;
+      width: 100%;
+      animation: fadeUp 0.6s ease-out;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Arrival Banner ── */
+    .arrival-banner {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .arrival-icon {
+      font-size: 56px;
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-12px); }
+    }
+    .arrival-banner h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #1a1a2e;
+      margin-top: 8px;
+    }
+    .arrival-banner p {
+      font-size: 14px;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    /* ── Trip Summary Card ── */
+    .trip-summary {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .trip-summary h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .trip-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 14px;
+    }
+    .trip-row:last-child { border-bottom: none; }
+    .trip-label { color: #777; }
+    .trip-value { font-weight: 600; color: #1a1a2e; }
+    .trip-value.safe  { color: #00b894; }
+    .trip-value.risk  { color: #e74c3c; }
+
+    /* ── Feedback Card ── */
+    .feedback-card {
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 8px 28px rgba(0,0,0,0.08);
+      margin-bottom: 20px;
+    }
+    .feedback-card h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Star Rating */
+    .star-rating {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 18px;
+      justify-content: center;
+    }
+    .star-rating .star {
+      font-size: 36px;
+      cursor: pointer;
+      color: #ddd;
+      transition: color 0.2s, transform 0.15s;
+      user-select: none;
+    }
+    .star-rating .star:hover,
+    .star-rating .star.active {
+      color: #f9ca24;
+      transform: scale(1.15);
+    }
+
+    .rating-label {
+      text-align: center;
+      font-size: 13px;
+      color: #888;
+      margin-top: -10px;
+      margin-bottom: 16px;
+      min-height: 20px;
+    }
+
+    /* Textarea */
+    .feedback-textarea {
+      width: 100%;
+      min-height: 100px;
+      padding: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+      background: #fafbfc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .feedback-textarea:focus {
+      outline: none;
+      border-color: #0984e3;
+      box-shadow: 0 0 0 3px rgba(9,132,227,0.1);
+    }
+
+    /* Report incident */
+    .incident-section { margin-top: 18px; }
+    .incident-section label {
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: #555;
+      margin-bottom: 6px;
+    }
+    .incident-input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 14px;
+      background: #fafbfc;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .incident-input:focus {
+      outline: none;
+      border-color: #e74c3c;
+      box-shadow: 0 0 0 3px rgba(231,76,60,0.08);
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .btn-submit {
+      flex: 1;
+      padding: 14px;
+      background: linear-gradient(135deg, #0984e3, #00b894);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(9,132,227,0.25);
+    }
+    .btn-back {
+      flex: 0.6;
+      padding: 14px;
+      background: #f3f4f6;
+      color: #374151;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-back:hover  { background: #e5e7eb; }
+
+    /* Success toast */
+    .toast {
+      display: none;
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #00b894;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      box-shadow: 0 6px 24px rgba(0,184,148,0.3);
+      animation: toastIn 0.4s ease-out;
+      z-index: 9999;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(-50%) translateY(16px); }
+      to   { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .arrival-banner h1 { font-size: 22px; }
+      .feedback-card, .trip-summary { padding: 18px 18px; }
+      .btn-group { flex-direction: column; }
+      .btn-back { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="feedback-page">
+
+    <!-- Arrival Banner -->
+    <div class="arrival-banner">
+      <div class="arrival-icon">🎉</div>
+      <h1>You've Arrived!</h1>
+      <p>Your SafePath trip is complete. How was your journey?</p>
+    </div>
+
+    <!-- Trip Summary -->
+    <div class="trip-summary">
+      <h2>🗺️ Trip Summary</h2>
+      <div class="trip-row">
+        <span class="trip-label">Route Type</span>
+        <span class="trip-value" id="trip-route-type">—</span>
+      </div>
+      <div class="trip-row">
+        <span class="trip-label">From</span>
+        <span class="trip-value" id="trip-from">—</span>
+      </div>
+      <div class="trip-row">
+        <span class="trip-label">To</span>
+        <span class="trip-value" id="trip-to">—</span>
+      </div>
+      <div class="trip-row">
+        <span class="trip-label">Distance</span>
+        <span class="trip-value" id="trip-distance">—</span>
+      </div>
+      <div class="trip-row">
+        <span class="trip-label">Safety Score</span>
+        <span class="trip-value" id="trip-safety">—</span>
+      </div>
+    </div>
+
+    <!-- Feedback Form -->
+    <div class="feedback-card">
+      <h2>⭐ Rate Your Experience</h2>
+
+      <!-- Star Rating -->
+      <div class="star-rating" id="star-rating">
+        <span class="star" data-value="1">★</span>
+        <span class="star" data-value="2">★</span>
+        <span class="star" data-value="3">★</span>
+        <span class="star" data-value="4">★</span>
+        <span class="star" data-value="5">★</span>
+      </div>
+      <div class="rating-label" id="rating-label">Tap a star to rate</div>
+
+      <!-- Comments -->
+      <textarea class="feedback-textarea" id="feedback-comment" placeholder="Tell us about your trip experience…" maxlength="500"></textarea>
+
+      <!-- Incident Reporting -->
+      <div class="incident-section">
+        <label for="incident-input">🚨 Report an Incident (optional)</label>
+        <input type="text" id="incident-input" class="incident-input" placeholder="e.g. pothole on NH-48 near km 32" maxlength="200" />
+      </div>
+
+      <!-- Buttons -->
+      <div class="btn-group">
+        <button class="btn-back" onclick="goBack()">← Back to Map</button>
+        <button class="btn-submit" onclick="submitFeedback()">Submit Feedback</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Toast -->
+  <div class="toast" id="toast">✅ Thank you! Your feedback has been submitted.</div>
+
+  <script>
+    // ── Populate Trip Summary from sessionStorage ──
+    (function () {
+      const trip = JSON.parse(sessionStorage.getItem('safepath_trip') || '{}');
+
+      const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el && val) el.textContent = val;
+      };
+
+      setVal('trip-from', trip.from);
+      setVal('trip-to', trip.to);
+      setVal('trip-distance', trip.distance);
+      setVal('trip-safety', trip.safety);
+
+      const routeEl = document.getElementById('trip-route-type');
+      if (routeEl && trip.routeType) {
+        routeEl.textContent = trip.routeType === 'safe' ? '✅ Safe Route' : '⚠️ Risk Route';
+        routeEl.classList.add(trip.routeType === 'safe' ? 'safe' : 'risk');
+      }
+    })();
+
+    // ── Star Rating ──
+    let selectedRating = 0;
+    const ratingLabels = ['', 'Poor', 'Fair', 'Good', 'Very Good', 'Excellent'];
+    const stars = document.querySelectorAll('#star-rating .star');
+    const ratingLabel = document.getElementById('rating-label');
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        selectedRating = parseInt(star.dataset.value);
+        updateStars();
+      });
+      star.addEventListener('mouseenter', () => {
+        highlightStars(parseInt(star.dataset.value));
+        ratingLabel.textContent = ratingLabels[parseInt(star.dataset.value)];
+      });
+    });
+
+    document.getElementById('star-rating').addEventListener('mouseleave', () => {
+      updateStars();
+      ratingLabel.textContent = selectedRating ? ratingLabels[selectedRating] : 'Tap a star to rate';
+    });
+
+    function highlightStars(n) {
+      stars.forEach(s => {
+        s.classList.toggle('active', parseInt(s.dataset.value) <= n);
+      });
+    }
+
+    function updateStars() {
+      highlightStars(selectedRating);
+    }
+
+    // ── Submit Feedback ──
+    function submitFeedback() {
+      const comment  = document.getElementById('feedback-comment').value.trim();
+      const incident = document.getElementById('incident-input').value.trim();
+      const trip     = JSON.parse(sessionStorage.getItem('safepath_trip') || '{}');
+
+      const feedback = {
+        rating: selectedRating,
+        comment,
+        incident,
+        trip,
+        timestamp: new Date().toISOString()
+      };
+
+      // Store locally (append to existing feedback list)
+      const existing = JSON.parse(localStorage.getItem('safepath_feedback') || '[]');
+      existing.push(feedback);
+      localStorage.setItem('safepath_feedback', JSON.stringify(existing));
+
+      // Show success toast
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => {
+        toast.style.display = 'none';
+        window.location.href = 'index.html';
+      }, 2000);
+    }
+
+    // ── Back to Map ──
+    function goBack() {
+      window.location.href = 'index.html';
+    }
+  </script>
+</body>
+</html>

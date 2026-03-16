@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SafePath — Sign In</title>
+
+  <!-- reuse the login styles -->
+  <link rel="stylesheet" href="style2.css">
+  <style>
+    /* minimal override so page background matches app */
+    body { background: rgba(0,0,0,0.03); display:flex; align-items:center; justify-content:center; min-height:100vh; }
+    .back-link { position: absolute; top: 16px; left: 16px; font-size:14px; color:#333; text-decoration:none; }
+  </style>
+</head>
+<body>
+
+  <a class="back-link" href="index.html">← Back to Map</a>
+
+  <div class="wrapper" id="login-wrapper">
+
+    <!-- LOGIN (visible by default) -->
+    <div class="form login" id="login-card">
+      <div class="top-banner">Welcome</div>
+      <header>Sign In</header>
+      <form id="login-form" autocomplete="off">
+        <input id="login-username" type="text" placeholder="Username" required />
+        <input id="login-password" type="password" placeholder="Password" required />
+        <div class="checkbox"><input id="login-remember" type="checkbox" /> <label for="login-remember">Remember me</label></div>
+
+        <div class="actions-row">
+          <button type="submit" class="btn-login">Sign In</button>
+          <div style="display:flex; justify-content:center; gap:10px; margin-top:8px;">
+            <button type="button" id="btn-guest" class="btn-guest">Continue as Guest</button>
+          </div>
+        </div>
+
+        <div style="text-align:center; margin-top:12px;">
+          <a href="#" id="show-signup" style="color:#4070f4; text-decoration:none;">Create an account</a>
+        </div>
+      </form>
+    </div>
+
+    <!-- SIGNUP (hidden by default) -->
+    <div class="form signup" id="signup-card" aria-hidden="true">
+      <div class="top-banner">Create Account</div>
+      <header>Create Account</header>
+      <form id="signup-form" autocomplete="off">
+        <input id="signup-username" type="text" placeholder="Choose username" required />
+        <input id="signup-password" type="password" placeholder="Password" required />
+        <input id="signup-password2" type="password" placeholder="Confirm password" required />
+        <div class="checkbox"><input id="signup-remember" type="checkbox" /> <label for="signup-remember">Remember me</label></div>
+
+        <div class="actions-row">
+          <input type="submit" value="Create" class="btn-login" />
+          <div style="display:flex; justify-content:center; gap:10px; margin-top:8px;">
+            <button type="button" id="cancel-signup" class="btn-guest">Back to Sign in</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+  </div>
+
+  <!-- Toggle script: show signup / back to login -->
+  <script>
+    // filepath: c:\Users\23aiml57\Downloads\REVIEW1\FULLSTACK_PROJECT\index1.html
+    (function(){
+      document.addEventListener('DOMContentLoaded', function(){
+        const wrapper = document.querySelector('.wrapper');
+        const showSignup = document.getElementById('show-signup');
+        const cancelSignup = document.getElementById('cancel-signup');
+
+        if (showSignup) {
+          showSignup.addEventListener('click', function(e){
+            e.preventDefault();
+            wrapper.classList.add('signup-visible');
+            // ensure focus/scroll to top so card is visible
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        if (cancelSignup) {
+          cancelSignup.addEventListener('click', function(){
+            wrapper.classList.remove('signup-visible');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          });
+        }
+
+        // Optional: when signup form submitted, redirect back or auto-login (demo)
+        const signupForm = document.getElementById('signup-form');
+        if (signupForm) {
+          signupForm.addEventListener('submit', function(e){
+            e.preventDefault();
+            // simple client-side handling: store and redirect to main app
+            const u = document.getElementById('signup-username').value.trim();
+            const remember = document.getElementById('signup-remember').checked;
+            if (u) {
+              const store = { username: u, ts: Date.now() };
+              if (remember) localStorage.setItem('safepath_user', JSON.stringify(store));
+              else sessionStorage.setItem('safepath_user', JSON.stringify(store));
+              window.location.href = 'index.html';
+            }
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

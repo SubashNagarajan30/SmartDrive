@@ -1,0 +1,397 @@
+/* Import Google font - Poppins */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@200;300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f0faff;
+}
+
+/* Add configurable variables for easy height adjustments */
+:root {
+  /* increase/decrease these values to adjust visible login/signup height */
+  --wrapper-bottom-padding: 220px;    /* space below wrapper (was 180px) */
+  --form-vertical-padding: 48px;     /* vertical padding inside form (was 40px) */
+  --form-height: 140%;               /* form height relative to wrapper (was 120%) */
+  --form-active-bottom: -2%;         /* when active, how far up the form moves (was -5%) */
+  --login-bg-size: 260px; /* adjust image width */
+  --login-bg-top-offset: 24px;
+  --login-bg-opacity: 0.12; /* faintness of the image */
+}
+
+.wrapper {
+  position: relative;
+  max-width: 470px;
+  width: 100%;
+  border-radius: 12px;
+  /* use variable so you can tune overall container vertical space */
+  padding: 20px 30px var(--wrapper-bottom-padding);
+  background: #4070f4;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  /* decorative background: gradient overlay + image; blend keeps card readable */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
+    url('PHOTOS/image.png');
+  background-repeat: no-repeat;
+  background-position: center var(--login-bg-top-offset);
+  background-size: var(--login-bg-size) auto;
+  background-blend-mode: normal;
+}
+
+.form.login {
+  position: absolute;
+  left: 50%;
+  bottom: -86%;
+  transform: translateX(-50%);
+  width: calc(100% + 220px);
+  /* use vertical padding variable */
+  padding: var(--form-vertical-padding) 140px;
+  border-radius: 50%;
+  /* use variable height for easier tuning */
+  height: var(--form-height);
+  background: #fff;
+  transition: all 0.6s ease;
+}
+
+.wrapper.active .form.login {
+  /* use variable for active bottom offset so taller forms can be moved into view */
+  bottom: var(--form-active-bottom);
+  border-radius: 35%;
+  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* fix: target header elements inside .form (was .form.header - typo) */
+.form header {
+  font-size: 30px;
+  text-align: center;
+  color: #333; /* dark on white form */
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form.login header {
+  color: #333;
+  opacity: 0.6;
+}
+
+.wrapper.active .form.login header {
+  opacity: 1;
+}
+
+.wrapper.active .signup header {
+  opacity: 0.6;
+}
+
+.wrapper form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 40px;
+}
+
+form input {
+  height: 48px; /* readable, consistent with other controls */
+  outline: none;
+  border: none;
+  padding: 0 15px;
+  font-size: 16px;
+  font-weight: 400;
+  color: #333;
+  border-radius: 8px;
+  background: #fff;
+}
+
+/* ensure checkbox labels inside forms are dark (visible on white) */
+form .checkbox label {
+  cursor: pointer;
+  color: #333;
+}
+
+form input::placeholder {
+  color: #8b93a1;
+  opacity: 1;
+}
+
+.form.login input {
+  border: 1px solid #aaa;
+}
+
+.form.login input:focus {
+  box-shadow: 0 1px 0 #ddd;
+}
+
+form .checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.checkbox input[type="checkbox"] {
+  height: 16px;
+  width: 16px;
+  accent-color: #fff;
+  cursor: pointer;
+}
+
+form a {
+  color: #333;
+  text-decoration: none;
+}
+
+form a:hover {
+  text-decoration: underline;
+}
+
+form input[type="submit"] {
+  margin-top: 15px;
+  padding: none;
+  font-size: 18px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.form.login input[type="submit"] {
+  background: #4070f4;
+  color: #fff;
+  border: none;
+}
+
+/* Signup form (hidden by default, shown when wrapper has .signup-visible) */
+.form.signup {
+  position: absolute;
+  left: 50%;
+  bottom: -86%;
+  transform: translateX(-50%);
+  width: calc(100% + 220px);
+  padding: var(--form-vertical-padding) 140px;
+  border-radius: 50%;
+  height: var(--form-height);
+  background: #fff;
+  transition: all 0.6s ease;
+  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.05);
+}
+
+.wrapper.signup-visible .form.signup {
+  bottom: var(--form-active-bottom);
+  border-radius: 35%;
+  box-shadow: 0 -5px 10px rgba(0, 0, 0, 0.1);
+}
+
+.form.signup header {
+  color: #333;
+  opacity: 0.6;
+}
+
+.wrapper.signup-visible .form.signup header {
+  opacity: 1;
+}
+
+/* When signup is visible, slightly dim/lock login header (optional) */
+.wrapper.signup-visible .form.login {
+  opacity: 0.6;
+}
+
+/* Make forms visible when wrapper is used as a standalone page (index1.html)
+   This targets <body> > .wrapper so it won't affect the in-map modal (which is nested). */
+body > .wrapper .form.login,
+body > .wrapper .form.signup {
+  bottom: var(--form-active-bottom);
+}
+
+/* ==============
+   Standalone page card fixes
+   Targets only when .wrapper is direct child of body (index1.html)
+   ============== */
+body > .wrapper {
+  /* reduce outer spacing and let the inner .form be the visible card */
+  max-width: 520px;
+  width: 100%;
+  padding: 40px 20px;       /* compact outer padding */
+  background: transparent;  /* show white card only */
+  box-shadow: none;
+  border-radius: 0;
+}
+
+/* Make both login and signup forms behave as centered cards */
+body > .wrapper .form.login,
+body > .wrapper .form.signup {
+  position: relative !important;
+  left: auto !important;
+  transform: none !important;
+  bottom: auto !important;
+  width: 100% !important;
+  padding: 28px 28px !important;    /* inner card padding */
+  border-radius: 12px !important;
+  height: auto !important;
+  background: #fff !important;
+  box-shadow: 0 12px 30px rgba(55, 99, 240, 0.08) !important;
+  margin: 0 auto;
+  transition: none !important;      /* turn off animation for standalone */
+}
+
+/* Ensure headers are visible and spaced correctly */
+body > .wrapper .form header {
+  margin-bottom: 12px;
+  opacity: 1 !important;
+  color: #333 !important;
+}
+
+/* Place submit / action row properly (in case large paddings affected layout) */
+body > .wrapper .form .checkbox,
+body > .wrapper .form > div[style] {
+  margin-top: 8px;
+}
+
+/* Card top banner (curved blue header) */
+.form .top-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -48px; /* overlap the card */
+  height: 96px;
+  background: linear-gradient(180deg,#3b6af5,#3563e6);
+  border-radius: 12px 12px 60% 60%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  z-index: 2;
+  box-shadow: 0 6px 18px rgba(55, 99, 240, 0.14);
+}
+
+/* Ensure form has room for the overlapping banner */
+/* Utility class to add top padding when a top-banner overlaps content */
+.body-banner-padding {
+  padding-top: 56px;
+}
+
+/* Adjust header (Login) spacing to sit under the curve */
+.form header {
+  margin-top: 56px; /* leave space for top-banner */
+  margin-bottom: 16px;
+  font-size: 26px;
+  text-align: center;
+  color: #111827;
+  font-weight: 700;
+}
+
+/* Input visual tuning (full width, subtle shadow) */
+.form input[type="text"],
+.form input[type="password"] {
+  width: 100%;
+  height: 48px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 2px rgba(16,24,40,0.03);
+  background: #fff;
+  font-size: 15px;
+  color: #111827;
+}
+
+/* Forgot link smaller and muted */
+.form .forgot {
+  font-size: 13px;
+  color: #6b7280;
+  margin-top: -6px;
+  margin-bottom: 6px;
+}
+
+/* Primary login button - full width, rounded */
+.form .btn-login {
+  width: 100%;
+  display: inline-block;
+  padding: 12px 14px !important;
+  background: linear-gradient(180deg,#3b6af5,#3563e6);
+  color: #ffffff !important;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 16px;
+  border: none !important;
+  box-shadow: 0 8px 20px rgba(55,99,240,0.12);
+}
+
+/* Guest button style (secondary) */
+.form .btn-guest {
+  padding: 10px 12px !important;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid #e5e7eb;
+  color: #374151;
+  font-weight: 600;
+}
+
+/* Space below the form content */
+.form .actions-row {
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  margin-top: 6px;
+}
+
+/* Make card look like screenshot on standalone and modal */
+body > .wrapper .form,
+.login-modal.fullscreen .wrapper .form {
+  overflow: visible;
+  padding-top: 20px; /* allow top-banner */
+}
+
+/* small screens tweak */
+@media (max-width: 480px) {
+  .form .top-banner { height: 80px; top: -40px; font-size: 22px; }
+  .form header { margin-top: 48px; font-size: 22px; }
+  .form .btn-login { font-size: 15px; padding: 11px 12px !important; }
+  :root {
+    --login-bg-size: 160px;
+    --login-bg-top-offset: 14px;
+  }
+  body > .wrapper,
+  .login-modal.fullscreen .wrapper {
+    background-position: center var(--login-bg-top-offset);
+    background-size: var(--login-bg-size) auto;
+  }
+}
+
+/* Standalone page: show only login by default; reveal signup when wrapper has .signup-visible */
+body > .wrapper .form.login  { display: block; }
+body > .wrapper .form.signup { display: none; }
+
+body > .wrapper.signup-visible .form.signup { display: block; }
+body > .wrapper.signup-visible .form.login  { display: none; }
+
+/* Fullscreen modal wrapper (when login opens as overlay) */
+.login-modal.fullscreen .wrapper {
+  /* keep previous settings, add same decorative background */
+  background-image:
+    linear-gradient(rgba(255,255,255,0.92), rgba(255,255,255,0.92)),
+    url('PHOTOS/image.png');
+  background-repeat: no-repeat;
+  background-position: center var(--login-bg-top-offset);
+  background-size: calc(var(--login-bg-size) * 1.1) auto; /* slightly larger */
+  background-blend-mode: normal;
+}
+
+/* Optionally, reduce background visibility further if needed (uncomment to apply) */
+/*
+body > .wrapper::before,
+.login-modal.fullscreen .wrapper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url('PHOTOS/image.png') center var(--login-bg-top-offset) / var(--login-bg-size) no-repeat;
+  opacity: var(--login-bg-opacity);
+  pointer-events: none;
+}
+*/
